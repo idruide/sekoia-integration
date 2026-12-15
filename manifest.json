@@ -16,6 +16,10 @@
       "tags_api_key": {
         "type": "string",
         "description": "Token of a \"Your security tools (Tag API)\" connection: set and clear tags (optional)"
+      },
+      "siem_api_key": {
+        "type": "string",
+        "description": "Token of a \"SIEM feed (OCSF)\" connection: device assets (optional)"
       }
     },
     "required": [
@@ -24,14 +28,15 @@
     ],
     "secrets": [
       "api_key",
-      "tags_api_key"
+      "tags_api_key",
+      "siem_api_key"
     ]
   },
   "description": "idruide Secure Access runs device actions on devices enrolled in idruide's MDM (iOS, iPadOS, macOS, Android, Windows, ChromeOS, Linux): lock, restart, lost mode, uninstall an app, wipe… and sets tags that make a device or user non-compliant.",
   "name": "idruide Secure Access",
   "uuid": "b3112cfc-4e42-4573-b7ab-f70a9b38233b",
   "slug": "idruide-secure-access",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "categories": [
     "Endpoint"
   ]

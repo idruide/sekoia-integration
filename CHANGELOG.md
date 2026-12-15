@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 2026-12-15 - 1.1.0
+
+### Added
+
+- Asset connector: the managed devices, with their serial number
+
 ## 2026-11-26 - 1.0.0
 
 ### Added

@@ -17,6 +17,7 @@ from idruide_modules import (
     SyncPolicy,
     WipeDevice,
 )
+from idruide_modules.device_assets import IdruideDeviceAssetConnector
 
 if __name__ == "__main__":
     module = Module()
@@ -34,5 +35,6 @@ if __name__ == "__main__":
     module.register(WipeDevice, "device_wipe")
     module.register(SetTag, "set_tag")
     module.register(ClearTag, "clear_tag")
+    module.register(IdruideDeviceAssetConnector, "idruide_device_asset_connector")
     module.register_account_validator(IdruideAccountValidator)
     module.run()

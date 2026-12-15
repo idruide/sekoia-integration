@@ -1,0 +1,47 @@
+{
+  "name": "idruide devices",
+  "description": "Fetch the devices managed with idruide, with their serial number",
+  "uuid": "348ea620-6250-4f6d-89a7-466e36037963",
+  "docker_parameters": "idruide_device_asset_connector",
+  "type": "asset",
+  "capability": "host_detection",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "sekoia_base_url": {
+        "description": "Sekoia base URL",
+        "type": "string"
+      },
+      "frequency": {
+        "type": "integer",
+        "description": "Batch frequency in seconds",
+        "minimum": 1,
+        "default": 600
+      },
+      "sekoia_api_key": {
+        "description": "API key to use from sekoia.io",
+        "type": "string"
+      },
+      "batch_size": {
+        "type": "integer",
+        "description": "Number of assets to process in one batch",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 100
+      }
+    },
+    "required": [
+      "sekoia_api_key"
+    ],
+    "secrets": [
+      "sekoia_api_key"
+    ],
+    "internal": [
+      "sekoia_base_url",
+      "sekoia_api_key",
+      "frequency",
+      "batch_size"
+    ]
+  }
+}
