@@ -1,0 +1,17 @@
+name: base
+detection:
+  selection:
+    observer.vendor: idruide
+    event.dataset: device.compliance
+    idruide.compliance.state: non-compliant
+  condition: selection
+---
+action: correlation
+type: value_count
+rule: base
+group-by:
+  - organization.id
+timespan: 1h
+field: host.id
+condition:
+  gte: 10

@@ -1,0 +1,24 @@
+name: base
+detection:
+  selection:
+    observer.vendor: idruide
+    event.dataset: compliance.finding
+    event.action: raised
+    rule.id:
+      - edr.present
+      - disk_encryption
+      - firewall
+      - secure_boot
+      - mac_enforcing
+      - local_admin
+  condition: selection
+---
+action: correlation
+type: value_count
+rule: base
+group-by:
+  - host.id
+timespan: 1h
+field: rule.id
+condition:
+  gte: 3

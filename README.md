@@ -7,3 +7,7 @@ Standalone copy of `idruide/` in our `automation-library` fork, so Sekoia.io can
 Each import needs a new version: bump it in `manifest.json` and `CHANGELOG.md`, commit, push to `main`, import again.
 
 Tests: `uv run pytest` (Python 3.14).
+
+## Detection rules
+
+[rules/CATALOG.md](rules/CATALOG.md) lists the detection rules for idruide events. The correlation rules in `rules/correlation` are to be created by hand in Sekoia.io.

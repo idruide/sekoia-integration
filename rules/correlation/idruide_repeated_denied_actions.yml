@@ -1,0 +1,19 @@
+name: base
+detection:
+  selection:
+    observer.vendor: idruide
+    event.dataset: platform.audit
+    event.outcome: failure
+    http.response.status_code:
+      - 401
+      - 403
+  condition: selection
+---
+action: correlation
+type: event_count
+rule: base
+group-by:
+  - user.name
+timespan: 1h
+condition:
+  gte: 5

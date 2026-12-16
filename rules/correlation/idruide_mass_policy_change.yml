@@ -1,0 +1,21 @@
+name: base
+detection:
+  selection:
+    observer.vendor: idruide
+    event.dataset: platform.audit
+    event.action:
+      - updated
+      - deleted
+    idruide.entity.type: Policy
+    event.outcome: success
+  condition: selection
+---
+action: correlation
+type: value_count
+rule: base
+group-by:
+  - user.name
+timespan: 1h
+field: idruide.entity.id
+condition:
+  gte: 10
